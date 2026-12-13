@@ -59,7 +59,9 @@ npm run build
 npm run test:browser
 ```
 
-The API suite uses Node’s test runner, Supertest and real PostgreSQL. Both suites migrate `TEST_DATABASE_URL` automatically and remove only the random accounts they create. Use a distinct database name ending in `_test`. Tests refuse production. The browser test needs the build and installed Google Chrome. It runs against a temporary Express port with a fixed clock, covering a new account, validation, date changes, keyboard focus, retry, reports and logout.
+- `npm test` runs the API suite with Node’s test runner, Supertest and real PostgreSQL, then the form suite with Vitest and React Testing Library. Use `npm run test:form` to run the form tests alone.
+- The API and browser suites migrate `TEST_DATABASE_URL` automatically and remove only the random accounts they create. Use a distinct database name ending in `_test`. Database tests refuse production.
+- The browser test needs the build and installed Google Chrome. It runs against a temporary Express port with a fixed clock, covering a new account, validation, date changes, keyboard focus, retry, charts, reports and logout.
 
 ## API
 
