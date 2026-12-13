@@ -4,6 +4,7 @@ import connectPgSimple from 'connect-pg-simple'
 import { fileURLToPath } from 'node:url'
 import { authRoutes, cookieName, requireUser } from './routes/auth.js'
 import { readingRoutes } from './routes/readings.js'
+import { reportRoutes } from './routes/reports.js'
 import { fail, handleError } from './middleware/errors.js'
 import { todayIn } from './lib/today.js'
 
@@ -37,6 +38,7 @@ export function createApp(pool, config, clock = () => new Date()) {
   }))
   app.use('/api/auth', authRoutes(pool, cookie))
   app.use('/api/readings', requireUser, readingRoutes(pool))
+  app.use('/api/reports', requireUser, reportRoutes(pool))
   app.use('/api', (_req, res) => fail(res, 404, 'NOT_FOUND', 'Route not found.'))
   app.use('/api', handleError)
 

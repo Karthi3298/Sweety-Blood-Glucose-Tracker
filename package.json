@@ -12,6 +12,7 @@
     "build": "vite build client",
     "lint": "eslint .",
     "db:migrate": "node server/scripts/migrate.js",
+    "db:seed": "node server/scripts/seed.js",
     "test": "node --test --test-concurrency=1 server/tests/*.test.js"
   },
   "dependencies": {
