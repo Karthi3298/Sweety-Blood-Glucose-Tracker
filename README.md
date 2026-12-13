@@ -4,7 +4,9 @@ Sweety is a private daily glucose log for recording up to four readings per day,
 
 ![Daily log with three readings and an open dinner slot](docs/screenshots/daily-log.png)
 
-[Month-to-date report](docs/screenshots/month-report.png) · [Mobile validation](docs/screenshots/mobile-validation.png)
+[Dark mode](docs/screenshots/daily-log-dark.png) · [Mobile log](docs/screenshots/mobile-log.png) · [Month-to-date report](docs/screenshots/month-report.png) · [Mobile validation](docs/screenshots/mobile-validation.png)
+
+Sweety starts with your device’s light or dark theme. Use the sun or moon button on the sign-in screen or in the header to switch themes. The browser remembers your choice across visits when local storage is available.
 
 ## Local setup
 
