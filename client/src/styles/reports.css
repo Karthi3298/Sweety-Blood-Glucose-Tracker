@@ -31,6 +31,14 @@
 .headings { background: var(--soft); font-size: 14px; font-weight: 700; min-height: 40px; color: var(--muted); margin: 0; padding: 0 28px; }
 .mobile { display: none; }
 
+@media (min-width: 921px) {
+  .reports { gap: var(--panel-gap); }
+  .reports .toolbar { margin-bottom: 0; }
+  .as-of .picker, .open-log { border-color: var(--panel-edge); }
+  .report-summary div, .panel-heading, .headings { padding-inline: var(--panel-inset); }
+  a.day-row { margin-inline: var(--panel-inset); }
+  .day-row + .day-row:last-child { border-bottom: 0; }
+}
 @media (max-width: 860px) {
   .report-summary div { padding: 0 18px; }
   .report-summary .value { font-size: 26px; }

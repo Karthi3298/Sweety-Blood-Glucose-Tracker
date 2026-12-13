@@ -21,6 +21,12 @@
   .trend { padding-inline: 20px; }
   .trend .view-reports { font-size: 14px; }
 }
+@media (min-width: 921px) {
+  .trend { padding-inline: var(--panel-inset); }
+}
+@media (min-width: 921px) and (max-width: 1060px) {
+  .daily-grid .trend-heading p { white-space: normal; font-size: 13px; }
+}
 @media (max-width: 740px) {
   .trend { padding: 18px 16px 14px; }
   .trend-heading { display: block; position: relative; }

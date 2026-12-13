@@ -1,4 +1,4 @@
-.wrap { width: min(1160px, 100% - 64px); margin-inline: auto; }
+.wrap { width: min(1280px, 92%); margin-inline: auto; }
 header { background: var(--paper); border-bottom: 1px solid var(--line); }
 .navbar { height: 80px; display: flex; align-items: center; gap: 24px; }
 nav { display: flex; gap: 8px; margin-left: 44px; }
@@ -87,7 +87,6 @@ nav a:hover, nav a[aria-current] { color: var(--primary); background: var(--ligh
 .daily-grid > .view-reports { margin: auto; }
 
 @media (max-width: 1060px) {
-  .wrap { width: calc(100% - 48px); }
   .navbar { gap: 18px; }
   nav { margin-left: 16px; }
   .toolbar h1 { font-size: 26px; }
@@ -102,7 +101,39 @@ nav a:hover, nav a[aria-current] { color: var(--primary); background: var(--ligh
   .readings li { gap: 10px; }
   .readings .menu { margin-left: -5px; }
 }
+@media (min-width: 921px) {
+  header, .day-stepper { border-color: var(--panel-edge); }
+  .content { padding-block: 32px; }
+  .toolbar { margin-bottom: var(--panel-gap); }
+  .daily-grid { gap: var(--panel-gap); margin-top: var(--panel-gap); }
+  .daily-summary {
+    padding-inline: var(--panel-inset);
+    border-radius: 20px;
+    border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--sky));
+  }
+  .daily-summary .scenery { max-width: 684px; }
+  .readings { padding-inline: var(--panel-inset); }
+  .readings-heading { min-height: 76px; }
+}
+@media (min-width: 921px) and (max-height: 848px) {
+  :root { --panel-gap: 20px; }
+  .navbar { height: 72px; }
+  .content { padding-block: 24px; }
+  .daily-summary { min-height: 176px; padding-block: 24px; }
+  .daily-summary .scenery { max-width: 584px; }
+  .readings-heading { min-height: 68px; }
+  .readings li { min-height: 72px; }
+  .daily-grid .trend { padding-block: 20px 16px; }
+}
+@media (min-width: 921px) and (max-height: 744px) {
+  :root { --panel-gap: 16px; }
+  .navbar { height: 68px; }
+  .content { padding-block: 16px; }
+  .daily-summary { min-height: 168px; }
+  .daily-summary .scenery { max-width: 552px; }
+}
 @media (max-width: 920px) {
+  .wrap { width: calc(100% - 48px); }
   .short-date { display: inline; }
   .long-date { display: none; }
   .daily-grid { grid-template-columns: minmax(0, 1fr); }
