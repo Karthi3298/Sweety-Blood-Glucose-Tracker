@@ -49,11 +49,13 @@ export default function DailyLog({ date, today, onChange }) {
       {!openSlot && <small className="full-day">{fullDay}</small>}
     </div>
     {error ? <Retry message="Could not load this day’s readings." retry={retry} /> : !data ? <Loading /> :
-      <div className="daily-grid">
+      <>
         <DailySummary data={data} />
-        <SlotList readings={data.readings} onAction={action} />
-      </div>}
-    <LogTrend date={date} revision={revision} />
+        <div className="daily-grid">
+          <SlotList readings={data.readings} onAction={action} />
+          <LogTrend date={date} revision={revision} />
+        </div>
+      </>}
     {dialog && dialog.type === 'delete' && <DeleteReading reading={dialog.reading} onClose={() => setDialog(null)} onSaved={saved} />}
     {dialog && data && dialog.type !== 'delete' && <ReadingForm initial={dialog.reading} today={today} readings={data.readings}
       onClose={() => setDialog(null)} onSaved={saved} />}

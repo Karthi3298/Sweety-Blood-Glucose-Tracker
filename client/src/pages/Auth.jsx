@@ -4,6 +4,8 @@ import { Eye, EyeOff } from 'lucide-react'
 import { accountError } from '../../../shared/auth.js'
 import { Brand, FieldError } from '../components/Common.jsx'
 import { request } from '../api/request.js'
+import ThemeSwitch from '../components/ThemeSwitch.jsx'
+import Landscape from '../components/Landscape.jsx'
 
 export default function Auth({ register = false, onLogin }) {
   const [visible, setVisible] = useState(false)
@@ -61,7 +63,9 @@ export default function Auth({ register = false, onLogin }) {
 
   return <main className="auth">
     <div className="auth-card panel">
+      <ThemeSwitch />
       <div className="landscape">
+        <Landscape />
         <Brand />
         <p>Your glucose log,<br /><span>one day at a time.</span></p>
       </div>

@@ -3,7 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#064D47" />
+    <meta name="theme-color" content="#f7f7fc" />
+    <script>
+      // Set the palette before first paint, including during session restoration.
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      try {
+        const preference = localStorage.getItem('sweety-theme')
+        if (preference === 'light' || preference === 'dark') theme = preference
+      } catch { /* Storage can be blocked in private browsing. */ }
+      document.documentElement.dataset.theme = theme
+      if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#12131f'
+    </script>
     <link rel="icon" href="/sweety-mark.svg" />
     <title>Sweety · Blood glucose log</title>
   </head>

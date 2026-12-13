@@ -1,21 +1,21 @@
-.reports { display: grid; gap: 18px; }
-.reports .toolbar { margin: 0; }
+.reports { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.reports .toolbar { margin: 0 0 6px; }
 .as-of, .period, .tabs { display: flex; align-items: center; }
 .as-of { gap: 16px; color: var(--muted); }
-.as-of .picker { width: 276px; padding: 0 16px; background: white; color: var(--ink); border: 1px solid var(--line); }
+.as-of .picker { width: 276px; padding: 0 16px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
 .as-of svg { width: 20px; }
 .as-of svg:last-of-type { margin-left: auto; }
 .period { justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.tabs { padding: 4px; border-radius: 12px; background: #e4ede9; }
+.tabs { padding: 4px; border-radius: 12px; background: var(--line); }
 .tabs a { padding: 0 24px; min-height: 44px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; }
-.tabs a[aria-current] { background: white; border-radius: 9px; box-shadow: 0 1px 3px #0001; color: var(--primary); }
+.tabs a[aria-current] { background: var(--paper); border-radius: 9px; box-shadow: 0 1px 3px #0001; color: var(--primary); }
 .report-summary { display: grid; grid-template-columns: repeat(4, 1fr); padding: 22px 0; }
 .report-summary div { display: grid; gap: 6px; padding: 0 32px; font-weight: 700; color: var(--muted); }
 .report-summary div + div { border-left: 1px solid var(--line); }
 .report-summary .value { font-size: 34px; color: var(--ink); }
 .report-summary div:first-child .value { color: var(--primary); }
 .empty { text-align: center; padding: 60px 8px; color: var(--muted); }
-.open-log { border: 1px solid var(--line); background: white; color: var(--ink); min-height: 48px; }
+.open-log { border: 1px solid var(--line); background: var(--paper); color: var(--ink); min-height: 48px; }
 .breakdown { padding-bottom: 10px; }
 .panel-heading { padding: 10px 28px; gap: 8px; }
 .panel-heading button { padding: 0; font-size: 15px; }
@@ -28,7 +28,7 @@
 .day-row + .day-row { border-bottom: 1px solid var(--line); }
 .day-row:last-child { border: 0; }
 .day-row svg { justify-self: end; color: var(--muted); }
-.headings { background: #eff6f3; font-size: 14px; font-weight: 700; min-height: 40px; color: var(--muted); margin: 0; padding: 0 28px; }
+.headings { background: var(--soft); font-size: 14px; font-weight: 700; min-height: 40px; color: var(--muted); margin: 0; padding: 0 28px; }
 .mobile { display: none; }
 
 @media (max-width: 860px) {

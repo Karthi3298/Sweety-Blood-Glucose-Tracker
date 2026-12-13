@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { displayDate, formatDate, reportPath } from '../format.js'
 import { useData } from '../api/useData.js'
-import { Retry } from './Common.jsx'
+import { Loading, Retry } from './Common.jsx'
 import '../styles/trend.css'
 
 function scale(days) {
@@ -30,12 +30,12 @@ function Plot({ days, endDate, compact }) {
     return () => observer.disconnect()
   }, [])
 
-  const height = compact ? 120 : 154
+  const height = compact ? 146 : width < 360 ? 165 : 215
   const { bottom, top, ticks } = scale(days)
   const dayCount = Number(endDate.slice(-2))
-  const left = 44
-  const right = width - 18
-  const interval = Math.max(1, Math.ceil(dayCount * 38 / (right - left)))
+  const left = 40
+  const right = width - 15
+  const interval = Math.max(1, Math.ceil(dayCount * 32 / (right - left)))
   const x = n => dayCount === 1 ? width / 2 : left + (n - 1) * (right - left) / (dayCount - 1)
   const y = value => 14 + (top - value) * height / (top - bottom)
   const points = days.slice().reverse().map(day => {
@@ -47,6 +47,12 @@ function Plot({ days, endDate, compact }) {
 
   return <div className="plot" ref={container}>
     {width > left + 20 && <svg width={width} height={height + 50} role="group" aria-label="Daily average by calendar day in mg/dL">
+      <defs>
+        <linearGradient id="area" x2="0" gradientUnits="userSpaceOnUse" y1="14" y2={height + 14}>
+          <stop stopColor="var(--accent)" stopOpacity=".23" />
+          <stop offset="1" stopColor="var(--accent)" stopOpacity=".015" />
+        </linearGradient>
+      </defs>
       {ticks.map(tick => <g key={tick} aria-hidden="true">
         <text x={left - 16} y={y(tick) + 5} textAnchor="end">{tick}</text>
         <line x1={left} x2={right} y1={y(tick)} y2={y(tick)} strokeDasharray={tick === bottom ? '' : '3 5'} />
@@ -61,7 +67,12 @@ function Plot({ days, endDate, compact }) {
       {points.map((point, index) => {
         const previous = points[index - 1]
         if (!previous || previous.n + 1 !== point.n) return null
-        return <line className="trend-line" key={point.date} x1={previous.x} y1={previous.y} x2={point.x} y2={point.y} />
+        return <g key={point.date}>
+          <polygon fill="url(#area)" points={[
+            previous.x, previous.y, point.x, point.y, point.x, height + 14, previous.x, height + 14,
+          ].join(' ')} />
+          <line className="trend-line" x1={previous.x} y1={previous.y} x2={point.x} y2={point.y} />
+        </g>
       })}
       {points.map((point, index) => <g key={point.date} tabIndex={0} role="img" aria-label={point.text}
         className="point" transform={'translate(' + point.x + ',' + point.y + ')'}
@@ -69,7 +80,7 @@ function Plot({ days, endDate, compact }) {
         onFocus={() => setActive(point)} onBlur={() => setActive(null)}
         onClick={() => setActive(point)} onKeyDown={event => { if (event.key === 'Escape') setActive(null) }}>
         <circle r="13" fill="transparent" />
-        {index === points.length - 1 && <circle r="10" fill="#bce9da" />}
+        {index === points.length - 1 && <circle r="11" fill="var(--accent)" opacity=".22" />}
         <circle className={index === points.length - 1 ? 'latest' : 'dot'} r={index === points.length - 1 ? 6 : 4.5} />
       </g>)}
     </svg>}
@@ -101,6 +112,7 @@ function ReportsLink({ date }) {
 export function LogTrend({ date, revision }) {
   const { data, error, retry } = useData(reportPath(date, 'monthToDate'), revision)
   if (error) return <Retry message="Could not load the monthly trend." retry={retry} />
-  if (!data?.count) return <ReportsLink date={date} />
+  if (!data) return <Loading label="Loading trend…" />
+  if (!data.count) return <ReportsLink date={date} />
   return <Trend data={data} onLog />
 }

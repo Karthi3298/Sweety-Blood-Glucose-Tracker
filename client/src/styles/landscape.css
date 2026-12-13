@@ -1,0 +1,46 @@
+.landscape, .daily-summary {
+  --sky: #ece9ff;
+  --zenith: #c4c0fc;
+  --haze: #f1dcf1;
+  --horizon: #ffceb8;
+  --glow: #ffcb90;
+  --orb: #fff8d9;
+  --ridge-far: #daabd1;
+  --ridge: #b39cdd;
+  --slope: #9787d3;
+  --bank: #8071c2;
+  --lake: #ffd9cb;
+  --deep-water: #948be5;
+  --shine: #fff7dc;
+  --trees: #6357ac;
+  --foreground: #403875;
+}
+[data-theme="dark"] :is(.landscape, .daily-summary) {
+  --sky: #302951;
+  --zenith: #28255e;
+  --haze: #6456a6;
+  --horizon: #e69fbb;
+  --glow: #d8bcff80;
+  --orb: #fff4da;
+  --ridge-far: #7970b6;
+  --ridge: #585398;
+  --slope: #443e82;
+  --bank: #2b2a62;
+  --lake: #bc9cdb;
+  --deep-water: #393c83;
+  --shine: #ffe1de;
+  --trees: #22224f;
+  --foreground: #141632;
+}
+.scenery { position: absolute; bottom: 0; right: 0; pointer-events: none; }
+.night-sky { display: none; color: #edebff; }
+[data-theme="dark"] .day-sky { display: none; }
+[data-theme="dark"] .night-sky { display: block; }
+.landscape .scenery { height: 44%; width: 100%; mask-image: linear-gradient(transparent, black 23%); }
+.daily-summary .scenery { width: 59%; height: 100%; mask-image: linear-gradient(90deg, transparent, #0001 14%, black 53%); }
+@media (min-width: 621px) and (max-width: 920px) {
+  .daily-summary .scenery { mask-image: linear-gradient(90deg, transparent 10%, #0001 25%, black 53%); }
+}
+@media (max-width: 620px) {
+  .daily-summary .scenery { width: 100%; height: auto; mask-image: linear-gradient(transparent 3%, black 38%); }
+}

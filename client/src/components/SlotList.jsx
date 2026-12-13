@@ -7,7 +7,14 @@ const icons = { morning_fasting: Sunrise, after_breakfast: Coffee, after_lunch: 
 
 export default function SlotList({ readings, onAction }) {
   return <section className="panel readings">
-    <h2>Readings</h2>
+    <div className="readings-heading">
+      <h2>Readings</h2>
+      {onAction && <div className="progress">
+        <div aria-hidden="true">{slots.map((slot, index) =>
+          <span key={slot} className={index < readings.length ? 'filled' : ''} />)}</div>
+        <span>{readings.length} of 4 logged</span>
+      </div>}
+    </div>
     {!readings.length && <p className="notice">No readings yet. Add your first reading to get started.</p>}
     <ul>
       {slots.map(slot => {

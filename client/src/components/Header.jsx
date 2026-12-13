@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { ChevronDown, LogOut } from 'lucide-react'
+import { BookOpen, ChartNoAxesCombined, ChevronDown, LogOut } from 'lucide-react'
+import ThemeSwitch from './ThemeSwitch.jsx'
 import { Brand, FieldError } from './Common.jsx'
 import Menu from './Menu.jsx'
 import { request } from '../api/request.js'
@@ -26,9 +27,10 @@ export default function Header({ user, date, onLogout }) {
     <div className="wrap navbar">
       <Brand />
       <nav aria-label="Main">
-        <NavLink to={logPath(date)}>Daily log</NavLink>
-        <NavLink to={reportPath(date)}>Reports</NavLink>
+        <NavLink to={logPath(date)}><BookOpen size={19} />Daily log</NavLink>
+        <NavLink to={reportPath(date)}><ChartNoAxesCombined size={20} />Reports</NavLink>
       </nav>
+      <ThemeSwitch />
       <Menu label={'Account for ' + user.name} className="profile"
         trigger={<><span className="initials">{initials}</span><span className="profile-name">{user.name}</span><ChevronDown size={18} /></>}>
         <strong>{user.name}</strong>

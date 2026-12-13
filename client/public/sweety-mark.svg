@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 42" fill="none">
-  <path fill="#00695F" d="M18 0C22 5 34 16 34 25C34 34 26.7 41 17.8 41C9 41 1.6 34.3 1.6 25C1.6 16 13 5 18 0Z"/>
-  <path d="M10 25C12.3 31.8 22.8 32.3 25.6 25" stroke="white" stroke-width="2.9" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="drop" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#a58bff"/>
+      <stop offset="1" stop-color="#6845e9"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#drop)" d="M16.2 1.8Q18-.3 19.8 1.8C25.4 8 35 16.5 35 25A17 17 0 1 1 1 25C1 16.5 11 7.8 16.2 1.8Z"/>
+  <path d="M10 25C12.3 31.8 22.8 32.3 25.6 25" stroke="white" stroke-width="3" stroke-linecap="round"/>
 </svg>
