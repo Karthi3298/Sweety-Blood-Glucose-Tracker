@@ -2,7 +2,8 @@ import express from 'express'
 import session from 'express-session'
 import connectPgSimple from 'connect-pg-simple'
 import { fileURLToPath } from 'node:url'
-import { authRoutes, cookieName } from './routes/auth.js'
+import { authRoutes, cookieName, requireUser } from './routes/auth.js'
+import { readingRoutes } from './routes/readings.js'
 import { fail, handleError } from './middleware/errors.js'
 import { todayIn } from './lib/today.js'
 
@@ -35,6 +36,7 @@ export function createApp(pool, config, clock = () => new Date()) {
     cookie: { ...cookie, maxAge: 8 * 60 * 60 * 1000 },
   }))
   app.use('/api/auth', authRoutes(pool, cookie))
+  app.use('/api/readings', requireUser, readingRoutes(pool))
   app.use('/api', (_req, res) => fail(res, 404, 'NOT_FOUND', 'Route not found.'))
   app.use('/api', handleError)
 
