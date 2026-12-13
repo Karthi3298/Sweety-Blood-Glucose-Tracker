@@ -81,5 +81,6 @@ Send JSON for data writes and keep the session cookie. Errors have `error.code`,
 
 - Reading dates are calendar strings. The API computes today in the configured timezone. The client rechecks on focus. Future dates are unavailable. The date in the URL anchors both views.
 - The daily range is one day. `monthToDate` begins on the first and includes the selected day. `previousMonth` covers the preceding calendar month. SQL uses an inclusive start and exclusive end. Each average uses all underlying readings and rounds once to one decimal place. Missing statistics appear as dashes.
-- The server takes the user ID from the session. All queries filter by that ID. A missing or foreign reading returns 404. PostgreSQL restricts slot names and enforces one row per user, date and slot even during simultaneous saves. Conflicts return 409.
+- The SVG trend uses the same daily averages as the monthly breakdown. Missing days leave gaps. Hover over or focus a point for its date, average and reading count.
+- The server takes the user ID from the session. All reading queries filter by that ID. A missing or foreign reading returns 404. PostgreSQL restricts slot names and enforces one row per user, date and slot even during simultaneous saves. Conflicts return 409.
 - Sessions use an HTTP-only cookie with an eight-hour lifetime. Production mode expects HTTPS through a trusted loopback proxy. This assignment is intended for local use with synthetic data. Before real use, add rate limiting, account recovery, operational monitoring and a privacy and security review.

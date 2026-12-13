@@ -6,6 +6,7 @@ import { displayDate, formatDate, logPath, reportPath } from '../format.js'
 import { Loading, Retry, Value } from '../components/Common.jsx'
 import DateControls from '../components/DateControls.jsx'
 import SlotList from '../components/SlotList.jsx'
+import { Trend } from '../components/Trend.jsx'
 
 const periods = { daily: 'Daily', monthToDate: 'Month to date', previousMonth: 'Previous month' }
 
@@ -62,7 +63,10 @@ export default function Reports({ date, period, today, onChange }) {
     {error ? <Retry message="Could not load this report." retry={retry} /> : !data ? <Loading label="Loading report…" /> : <>
       <ReportSummary data={data} />
       {!data.count ? <p className="panel empty">No readings for this period yet.</p> :
-        daily ? <SlotList readings={data.readings} /> : <Breakdown key={data.startDate + data.endDate} days={data.days} />}
+        daily ? <SlotList readings={data.readings} /> : <>
+          <Trend data={data} />
+          <Breakdown key={data.startDate + data.endDate} days={data.days} />
+        </>}
       <Link className="open-log" to={logPath(date)}>Open daily log</Link>
     </>}
   </div>

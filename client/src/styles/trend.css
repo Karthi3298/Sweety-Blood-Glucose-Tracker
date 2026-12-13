@@ -1,0 +1,31 @@
+.trend { padding: 20px 28px 12px; }
+.daily-grid + .trend { margin-top: 24px; }
+.trend-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.trend-heading p, .legend { font-size: 15px; color: var(--muted); margin-top: 4px; white-space: pre-wrap; }
+.trend .view-reports { margin: 0; padding: 0; gap: 12px; }
+.legend::before { content: ''; background: var(--primary); display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 10px; }
+.plot { position: relative; margin-top: 10px; }
+.plot svg { display: block; max-width: 100%; }
+.plot text { font-size: 13px; fill: var(--muted); }
+.plot .last { fill: var(--primary); font-weight: 750; }
+.plot line { stroke: var(--line); stroke-width: 1; }
+.plot .trend-line { stroke: var(--primary); stroke-width: 2.5; }
+.point { cursor: crosshair; }
+.point .dot { fill: white; stroke: var(--primary); stroke-width: 2.3; }
+.point .latest, .point:is(:hover, :focus) circle:last-child { fill: var(--primary); stroke: white; stroke-width: 2; }
+.point:focus-visible { outline-offset: 0; }
+.tooltip {
+  position: absolute; transform: translateY(calc(-100% - 12px)); padding: 8px 10px; width: min(216px, 100%);
+  text-align: center; color: white; background: var(--ink); border-radius: 8px; font-size: 13px; pointer-events: none;
+}
+
+@media (max-width: 740px) {
+  .trend { padding: 16px 12px 10px; }
+  .daily-grid + .trend { margin-top: 16px; }
+  .trend-heading { flex-wrap: wrap; }
+  .trend h2 { font-size: 19px; }
+  .trend-heading p { font-size: 13px; }
+  .trend .view-reports { font-size: 14px; }
+  .legend { display: none; }
+  .plot text { font-size: 12px; }
+}
