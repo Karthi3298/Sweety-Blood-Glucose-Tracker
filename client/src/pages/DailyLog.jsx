@@ -25,6 +25,10 @@ export default function DailyLog({ date, today, onChange }) {
     return () => clearTimeout(timer)
   }, [message])
 
+  useEffect(() => {
+    if (dialog && dialog.reading.date !== date) setDialog(null)
+  }, [date, dialog])
+
   function action(type, row) {
     setDialog({ type, reading: { date, ...row } })
   }
@@ -51,7 +55,7 @@ export default function DailyLog({ date, today, onChange }) {
       </div>}
     <LogTrend date={date} revision={revision} />
     {dialog && dialog.type === 'delete' && <DeleteReading reading={dialog.reading} onClose={() => setDialog(null)} onSaved={saved} />}
-    {dialog && dialog.type !== 'delete' && <ReadingForm initial={dialog.reading} today={today} readings={data.readings}
+    {dialog && data && dialog.type !== 'delete' && <ReadingForm initial={dialog.reading} today={today} readings={data.readings}
       onClose={() => setDialog(null)} onSaved={saved} />}
     <div role="status" className={message ? 'toast' : ''}>{message}</div>
   </>

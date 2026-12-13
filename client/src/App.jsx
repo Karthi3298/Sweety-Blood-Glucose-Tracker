@@ -56,7 +56,8 @@ export default function App() {
           setFailed(false)
         }
       } catch {
-        if (!signal.aborted) setFailed(true)
+        // A temporary network outage on focus should not discard an open form.
+        if (!signal.aborted && !userId) setFailed(true)
       }
     }
     window.addEventListener('signed-out', logout)

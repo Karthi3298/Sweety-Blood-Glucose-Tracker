@@ -25,6 +25,7 @@ test('daily totals, slot order, moving a reading and invalid queries', async () 
   for (const query of [{}, { date, period: 'month' }, { date: '2026-02-29', period: 'daily' }]) {
     await agent.get('/api/reports').query(query).expect(400)
   }
+  await agent.get('/api/reports?date=0001-01-01&period=previousMonth').expect(400)
   const readings = await add(agent, date, [96, 142, 123])
   const expected = {
     period: 'daily', startDate: date, endDate: date, count: 3,
