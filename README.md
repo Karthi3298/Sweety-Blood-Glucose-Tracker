@@ -88,3 +88,60 @@ Send JSON for data writes and keep the session cookie. Errors have `error.code`,
 - The SVG trend uses the same daily averages as the monthly breakdown. Missing days leave gaps. Hover over or focus a point for its date, average and reading count.
 - The server takes the user ID from the session. All reading queries filter by that ID. A missing or foreign reading returns 404. PostgreSQL restricts slot names and enforces one row per user, date and slot even during simultaneous saves. Conflicts return 409.
 - Sessions use an HTTP-only cookie with an eight-hour lifetime. Production mode expects HTTPS through a trusted loopback proxy. This assignment is intended for local use with synthetic data. Before real use, add rate limiting, account recovery, operational monitoring and a privacy and security review.
+
+## Future Improvements
+
+Given additional development time, I would focus on
+improving usability, security, scalability and the
+overall patient experience.
+
+### User Experience
+
+- Introduce configurable reminders for missing glucose
+  readings using BullMQ and background workers.
+- Support custom date ranges for historical reports.
+- Enable PDF and CSV report exports for medical
+  consultations.
+- Add multilingual support and offline functionality
+  through a Progressive Web App (PWA).
+
+### Analytics and Reporting
+
+- Introduce weekly and month-over-month comparisons.
+- Provide slot-wise glucose trend visualisations.
+- Allow users to compare historical reading patterns
+  across different time periods.
+
+### Security and Privacy
+
+- Implement two-factor authentication and secure
+  password recovery.
+- Introduce role-based access control for doctors
+  and patients.
+- Allow patients to grant and revoke access to
+  their reports.
+- Maintain audit logs for sensitive operations.
+
+### Performance and Scalability
+
+- Implement Redis caching for frequently accessed
+  reports with automatic cache invalidation.
+- Introduce background processing for notifications
+  and report generation.
+- Optimise database queries based on actual
+  performance measurements.
+
+### Testing and Reliability
+
+- Expand automated integration and end-to-end
+  testing using Playwright.
+- Configure a CI/CD pipeline using GitHub Actions.
+- Introduce application monitoring, error tracking,
+  and automated database backups.
+
+### Long-Term Vision
+
+Explore integration with compatible glucose monitoring
+devices and AI-assisted historical summaries while
+maintaining patient privacy and avoiding automated
+medical recommendations.
